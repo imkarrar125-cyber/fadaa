@@ -4256,7 +4256,7 @@ firebase.initializeApp(C);
 let auth=firebase.auth(),db=firebase.firestore(),col=db.collection("memories");
 window.__samaaOwn=m=>!m.uid||m.uid===uid;
 le=[];
-let fail=e=>{console.error(e),vn.show("ما گدرت أحفظ بالفضاء العام. جرّب مرة ثانية.",4200)};
+let fail=e=>{console.error(e),vn.show("ما گدرت أحفظ بالفضاء العام. جرّب مرة ثانية. ["+((e&&(e.code||e.message))||"?")+"]",9000)};
 let saveFavs=()=>{let ids=new Set(le.map(m=>m.id)),nx=[...favs].filter(i=>!ids.has(i));le.forEach(m=>{m.favorite&&nx.push(m.id)}),favs=new Set(nx);try{localStorage.setItem(FK,JSON.stringify(nx))}catch{}};
 let fl=m=>({person:m.person,title:m.title,story:m.story,date:m.date});
 let push=()=>{if(!ready||!uid){pend=!0;return}pend=!1;
@@ -4266,7 +4266,7 @@ let push=()=>{if(!ready||!uid){pend=!0;return}pend=!1;
  for(let[id,r]of[...remote])r.uid===uid&&!le.some(m=>m.id===id)&&(col.doc(id).delete().catch(fail),remote.delete(id))};
 gs=function(){return saveFavs(),push(),!0};
 auth.onAuthStateChanged(u=>{u&&(uid=u.uid,pend&&push())});
-auth.signInAnonymously().catch(e=>{console.error(e),vn.show("تعذّر الدخول للفضاء العام. تأكد من تفعيل الدخول المجهول بـ Firebase.",5200)});
+auth.signInAnonymously().catch(e=>{console.error(e),vn.show("تعذّر الدخول للفضاء العام. ["+((e&&(e.code||e.message))||"?")+"]",9000)});
 col.orderBy("createdAt","desc").limit(300).onSnapshot(sn=>{
  remote=new Map;let L=[];
  sn.forEach(d=>{let x=d.data()||{};remote.set(d.id,{person:x.person||"",title:x.title||"",story:x.story||"",date:x.date||"",uid:x.uid});
